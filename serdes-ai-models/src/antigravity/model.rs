@@ -135,10 +135,7 @@ impl AntigravityModel {
     }
 
     fn build_client() -> Client {
-        Client::builder()
-            .timeout(Duration::from_secs(180))
-            .build()
-            .expect("Failed to build HTTP client")
+        crate::model_http_client(Some(Duration::from_secs(180)))
     }
 
     /// Check if this is a Claude model.

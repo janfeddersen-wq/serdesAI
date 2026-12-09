@@ -39,7 +39,7 @@ impl OpenRouterModel {
         let profile = Self::profile_for_model(&model_name);
         Self {
             model_name,
-            client: Client::new(),
+            client: crate::model_http_client(None),
             api_key: api_key.into(),
             base_url: OPENROUTER_BASE_URL.into(),
             http_referer: None,

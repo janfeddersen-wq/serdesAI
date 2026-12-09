@@ -61,7 +61,7 @@ impl MistralModel {
     pub fn new(model_name: impl Into<String>, api_key: impl Into<String>) -> Self {
         Self {
             model_name: model_name.into(),
-            client: Client::new(),
+            client: crate::model_http_client(None),
             api_key: api_key.into(),
             base_url: Self::DEFAULT_BASE_URL.to_string(),
             profile: Self::default_profile(),

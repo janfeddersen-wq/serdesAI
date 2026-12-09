@@ -49,7 +49,7 @@ impl GoogleModel {
 
         Self {
             model_name,
-            client: Client::new(),
+            client: crate::model_http_client(None),
             api_key: Some(api_key.into()),
             project_id: None,
             location: None,
@@ -78,7 +78,7 @@ impl GoogleModel {
         Self {
             base_url: format!("https://{}-aiplatform.googleapis.com", location),
             model_name,
-            client: Client::new(),
+            client: crate::model_http_client(None),
             api_key: None,
             project_id: Some(project_id),
             location: Some(location),

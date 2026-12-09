@@ -124,7 +124,7 @@ impl BedrockModel {
 
         Ok(Self {
             model_id: model_id.into(),
-            client: Client::new(),
+            client: crate::model_http_client(None),
             region,
             credentials,
             profile: Self::default_profile(),
@@ -136,7 +136,7 @@ impl BedrockModel {
     pub fn with_credentials(model_id: impl Into<String>, credentials: AwsCredentials) -> Self {
         Self {
             model_id: model_id.into(),
-            client: Client::new(),
+            client: crate::model_http_client(None),
             region: Self::DEFAULT_REGION.to_string(),
             credentials,
             profile: Self::default_profile(),

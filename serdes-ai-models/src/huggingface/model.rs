@@ -43,7 +43,7 @@ impl HuggingFaceModel {
         Self {
             model_id: model_id.into(),
             api_token: api_token.into(),
-            client: Client::new(),
+            client: crate::model_http_client(None),
             endpoint: None,
             profile: Self::default_profile(),
             default_timeout: Duration::from_secs(120),
