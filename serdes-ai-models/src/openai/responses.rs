@@ -738,7 +738,7 @@ impl OpenAIResponsesModel {
 
         Self {
             model_name,
-            client: Client::new(),
+            client: crate::model_http_client(None),
             api_key: api_key.into(),
             base_url: "https://api.openai.com/v1".to_string(),
             organization: None,

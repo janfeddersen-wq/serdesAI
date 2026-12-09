@@ -68,7 +68,7 @@ impl OllamaModel {
     pub fn new(model_name: impl Into<String>) -> Self {
         Self {
             model_name: model_name.into(),
-            client: Client::new(),
+            client: crate::model_http_client(None),
             base_url: Self::DEFAULT_BASE_URL.to_string(),
             profile: Self::default_profile(),
             keep_alive: None,

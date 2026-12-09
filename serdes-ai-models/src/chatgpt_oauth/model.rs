@@ -50,7 +50,7 @@ impl ChatGptOAuthModel {
             model_name,
             access_token: access_token.into(),
             account_id: None,
-            client: Client::new(),
+            client: crate::model_http_client(None),
             config: ChatGptConfig::default(),
             profile,
         }

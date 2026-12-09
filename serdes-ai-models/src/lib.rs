@@ -64,6 +64,32 @@ pub mod model;
 pub mod profile;
 pub mod schema_transformer;
 
+#[cfg(any(
+    feature = "anthropic",
+    feature = "antigravity",
+    feature = "bedrock",
+    feature = "chatgpt-oauth",
+    feature = "claude-code-oauth",
+    feature = "cohere",
+    feature = "google",
+    feature = "huggingface",
+    feature = "mistral",
+    feature = "ollama",
+    feature = "openai",
+    feature = "openrouter"
+))]
+fn model_http_client(timeout: Option<std::time::Duration>) -> reqwest::Client {
+    // A paused runtime cannot observe server closes between calls. Expire idle
+    // sockets before common server limits: Gunicorn (2 s), or uvicorn, vLLM,
+    // Node and llama.cpp (5 s).
+    const MODEL_HTTP_POOL_IDLE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(1);
+    let mut builder = reqwest::Client::builder().pool_idle_timeout(MODEL_HTTP_POOL_IDLE_TIMEOUT);
+    if let Some(timeout) = timeout {
+        builder = builder.timeout(timeout);
+    }
+    builder.build().expect("Failed to build model HTTP client")
+}
+
 // Provider modules (feature-gated)
 
 /// OpenAI models (GPT-4, GPT-4o, o1, etc.).

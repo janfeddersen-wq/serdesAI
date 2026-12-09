@@ -117,7 +117,7 @@ impl AnthropicModel {
 
         Self {
             model_name,
-            client: Client::new(),
+            client: crate::model_http_client(None),
             api_key: api_key.into(),
             base_url: "https://api.anthropic.com".to_string(),
             profile,

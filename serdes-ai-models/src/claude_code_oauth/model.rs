@@ -99,10 +99,7 @@ impl ClaudeCodeOAuthModel {
     }
 
     fn build_client() -> Client {
-        Client::builder()
-            .timeout(Duration::from_secs(180))
-            .build()
-            .expect("Failed to build HTTP client")
+        crate::model_http_client(Some(Duration::from_secs(180)))
     }
 
     /// Convert our messages to Claude format.
